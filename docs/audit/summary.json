@@ -1,0 +1,30 @@
+[
+  {
+    "device": "desktop",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "lcpMs": 741.8457500000001,
+    "cls": 0,
+    "tbtMs": 9,
+    "speedIndex": 668.8607026219322
+  },
+  {
+    "device": "mobile",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "lcpMs": 1455.0322,
+    "cls": 0,
+    "tbtMs": 146.9838999999995,
+    "speedIndex": 1408.4778038889522
+  }
+]

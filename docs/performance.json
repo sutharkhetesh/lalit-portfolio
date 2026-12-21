@@ -1,0 +1,24 @@
+[
+  {
+    "name": "desktop",
+    "lcp": 364,
+    "cls": 0,
+    "interaction": 32,
+    "domContentLoaded": 271.20000000298023,
+    "load": 360.1000000014901,
+    "transferBytes": 453037,
+    "scriptBytes": 269576,
+    "resources": 32
+  },
+  {
+    "name": "mobile",
+    "lcp": 188,
+    "cls": 0,
+    "interaction": 56,
+    "domContentLoaded": 152,
+    "load": 241.19999999925494,
+    "transferBytes": 437525,
+    "scriptBytes": 263666,
+    "resources": 29
+  }
+]

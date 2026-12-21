@@ -1,0 +1,15 @@
+import Image from "next/image";
+import Link from "next/link";
+import type {Metadata} from "next";
+import {ArrowDown,ArrowUpRight} from "lucide-react";
+import {profile,software,capabilities} from "@/data/profile";
+import {ContactCTA} from "@/components/footer";
+import {canonical} from "@/lib/site";
+export const metadata:Metadata={title:"About",description:"Meet Lalit Suthar, a Jaipur-based freelance interior designer and 3D visualization artist. Explore his education, design approach and software expertise.",alternates:canonical("/about")};
+export default function AboutPage(){
+  return <><section className="container page-intro"><p className="eyebrow"><span className="dot"/> ABOUT THE DESIGNER</p><h1>Design with <em>purpose.</em></h1></section>
+  <section className="container about-preview about-page"><figure className="portrait"><Image src={profile.portrait} width={profile.portraitWidth} height={profile.portraitHeight} alt="Professional portrait of Lalit Suthar in a navy blazer and white shirt" sizes="(max-width:760px) 90vw, 40vw" preload quality={85}/><figcaption>Lalit Suthar / Jaipur, India</figcaption></figure><div className="about-preview-copy"><p className="eyebrow">INTERIOR DESIGNER &amp; 3D VISUALIZATION ARTIST</p><h2>I’m Lalit Suthar.</h2><p>{profile.summary}</p><p>As an early-career freelance designer, I am developing my practice through interior design, space planning and visualization across residential, office, hotel and villa contexts. My experience includes material and vendor coordination and site execution coordination.</p><p>I approach each space with curiosity and an eye for the relationship between everyday function, aesthetics and atmosphere. Beyond design, I enjoy creative editing in Photoshop and CapCut, video editing and vlogging.</p><div className="hero-actions"><a className="button" href={profile.resume} download>Download résumé <ArrowDown size={19}/></a><Link className="text-link" href="/contact">Let’s connect <ArrowUpRight size={17}/></Link></div></div></section>
+  <section className="container section"><div className="section-heading"><div><p className="eyebrow">BACKGROUND</p><h2>Education.</h2></div></div><div className="education-list"><article><span>2025 — 2026</span><h3>Master Diploma in Interior Architecture &amp; Civil Design (IACD)</h3><p>Caddesk Lalkhoti, Jaipur</p></article><article><span>2012 — 2024</span><h3>Secondary &amp; Senior Secondary Education</h3><p>Bhaskar Sen. Sr. School</p></article></div></section>
+  <section className="container section"><div className="section-heading"><div><p className="eyebrow">CAPABILITIES</p><h2>Form meets function.</h2></div></div><div className="capability-list">{capabilities.map(([title,desc],i)=><div className="capability" key={title}><span className="project-index">0{i+1} /</span><h3>{title}</h3><p>{desc}</p></div>)}</div></section>
+  <section className="container software-section"><p className="eyebrow">SOFTWARE &amp; CREATIVE TOOLS</p><div className="software-list">{software.map(([name,detail])=><div key={name}><h3>{name}</h3><p>{detail}</p></div>)}</div></section><ContactCTA/></>;
+}
