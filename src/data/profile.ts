@@ -13,6 +13,13 @@ export const profile = {
   summary: "I'm a Jaipur-based interior designer and 3D visualization artist with a passion for creating functional, elegant spaces. I bring ideas to life through thoughtful space planning, carefully considered materials and detailed architectural visualization.",
 };
 
+export const navigationLinks = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
 export const capabilities = [
   ["Interior design", "Considered residential interiors that balance everyday functionality with a coherent visual language."],
   ["Space planning", "Purposeful layouts that make movement, proportion and use of space feel intuitive."],

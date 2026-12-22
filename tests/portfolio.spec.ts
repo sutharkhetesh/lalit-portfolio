@@ -69,6 +69,12 @@ test("phone, WhatsApp, résumé and contact validation",async({page,request})=>{
 });
 
 test("responsive widths, mobile navigation, reduced motion and static study",async({page})=>{
+  await page.goto("/about");
+  const desktopNav=page.getByRole("navigation",{name:"Main navigation"});
+  await expect(desktopNav.getByRole("link",{name:"About"})).toHaveAttribute("aria-current","page");
+  await expect(desktopNav.getByRole("link",{name:"Home"})).not.toHaveAttribute("aria-current","page");
+  await desktopNav.getByRole("link",{name:"Home"}).click();
+  await expect(desktopNav.getByRole("link",{name:"Home"})).toHaveAttribute("aria-current","page");
   for(const width of [320,375,390,430,768,1024,1280,1440,1920,2560]){
     await page.setViewportSize({width,height:900});
     await page.goto("/");
@@ -84,10 +90,18 @@ test("responsive widths, mobile navigation, reduced motion and static study",asy
   await page.getByRole("button",{name:"Open menu"}).click();
   await page.getByRole("navigation",{name:"Mobile navigation"}).getByRole("link",{name:"About"}).click();
   await expect(page).toHaveURL(/about/);
-  await page.goto("/");
+  await page.getByRole("button",{name:"Open menu"}).click();
+  await page.getByRole("navigation",{name:"Mobile navigation"}).getByRole("link",{name:"Home"}).click();
+  await expect(page).toHaveURL(/\/$/);
   await page.getByRole("button",{name:"Explore in 3D"}).click();
   await expect(page.getByRole("status").filter({hasText:"static study"})).toBeVisible();
   await expect(page.getByRole("img",{name:/Illustrated study/})).toBeVisible();
+  const footer=page.getByRole("contentinfo");
+  const footerNav=footer.getByRole("navigation",{name:"Footer navigation"});
+  await expect(footerNav.getByRole("link",{name:"Home"})).toHaveAttribute("href","/");
+  await expect(footerNav.getByRole("link",{name:"Download résumé"})).toHaveAttribute("download","");
+  await footer.getByRole("link",{name:"Back to top"}).click();
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
 });
 
 test("accessibility scan and desktop tablet mobile screenshots",async({page})=>{

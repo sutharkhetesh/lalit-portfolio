@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
   const person = {"@context":"https://schema.org","@type":"Person",name:profile.name,jobTitle:profile.title,email:profile.email,telephone:profile.phone,homeLocation:{"@type":"Place",name:profile.location},...(siteUrl ? {url:siteUrl.href}:{}),knowsAbout:["Interior design","Space planning","Architectural visualization","3D modeling"]};
-  return <html lang="en" className={`${editorial.variable} ${sans.variable}`}><body>
+  return <html lang="en" className={`${editorial.variable} ${sans.variable}`}><body id="top">
     <a className="skip-link" href="#main">Skip to content</a>
     <Header/>
     <main id="main" tabIndex={-1}>{children}</main>

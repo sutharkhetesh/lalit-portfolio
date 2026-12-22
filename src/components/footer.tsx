@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
-import { profile } from "@/data/profile";
+import { ArrowUpRight, ArrowUp, ArrowDownToLine, Mail, Phone, MessageCircle, MapPin } from "lucide-react";
+import { navigationLinks, profile } from "@/data/profile";
 import { Wordmark } from "./header";
 
 export function ContactCTA() {
@@ -15,10 +15,26 @@ export function ContactCTA() {
 export function Footer() {
   return <footer className="footer">
     <div className="container footer-main">
-      <div><Wordmark/><p>{profile.title}<br/>{profile.location}</p></div>
-      <nav aria-label="Footer navigation"><Link href="/projects">Work</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><a href={profile.resume} download>Download résumé</a></nav>
-      <div className="footer-contact"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={`tel:${profile.phoneHref}`}>{profile.phone}</a><a href={profile.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></div>
+      <div className="footer-brand">
+        <Wordmark/>
+        <p>{profile.title}</p>
+        <p className="footer-location"><MapPin size={16} aria-hidden="true"/>{profile.location}</p>
+      </div>
+      <nav aria-label="Footer navigation" className="footer-navigation">
+        <h2 className="footer-label">Explore</h2>
+        {navigationLinks.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+        <a href={profile.resume} download className="footer-resume">Download résumé <ArrowDownToLine size={15} aria-hidden="true"/></a>
+      </nav>
+      <div className="footer-contact">
+        <h2 className="footer-label">Get in touch</h2>
+        <a href={`mailto:${profile.email}`}><Mail size={17} aria-hidden="true"/><span>{profile.email}</span><ArrowUpRight className="footer-link-arrow" size={15} aria-hidden="true"/></a>
+        <a href={`tel:${profile.phoneHref}`}><Phone size={17} aria-hidden="true"/><span>{profile.phone}</span><ArrowUpRight className="footer-link-arrow" size={15} aria-hidden="true"/></a>
+        <a href={profile.whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight className="footer-link-arrow" size={15} aria-hidden="true"/></a>
+      </div>
     </div>
-    <div className="container footer-bottom"><span>© {new Date().getFullYear()} Lalit Suthar</span><a href="#top">Back to top <ArrowUp size={14}/></a></div>
+    <div className="container footer-bottom">
+      <span>© {new Date().getFullYear()} Lalit Suthar</span>
+      <a href="#top" className="footer-top-link">Back to top <span><ArrowUp size={17} aria-hidden="true"/></span></a>
+    </div>
   </footer>;
 }
